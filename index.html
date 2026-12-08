@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATIVAR SKINS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d1c;color:white;
+ font-family:Arial,sans-serif;padding:25px 15px;
+}
+.panel{
+ max-width:440px;margin:35px auto;
+ background:#111a35;border:2px solid #e9a923;
+ border-radius:15px;padding:22px;
+ box-shadow:0 0 25px #e9a92333;
+}
+h1{text-align:center;color:#ffbd35}
+h3{color:#ffbd35}
+.note{background:#1c2949;padding:15px;border-radius:9px}
+input{width:100%;margin:12px 0;padding:13px;
+ background:#202d50;color:white;border-radius:8px}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:8px;background:#ffb51b;
+ font-weight:bold;font-size:16px;
+}
+.secondary{background:#48558d;color:white}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>ATIVAR SKINS</h1>
+<p style="text-align:center;color:#aaa">ASSETS PANEL</p>
+<div class="note">
+<h3>⚠ ATENÇÃO</h3>
+<p>Choose a ZIP file to inspect its contents.</p>
+</div>
+<h3>📁 Selecionar ZIP</h3>
+<input type="file" id="zip" accept=".zip">
+<button onclick="analyze()">ANALISAR ZIP</button>
+<div class="note">
+<h3>📦 ASSETS</h3>
+<p id="result">No file selected</p>
+<button class="secondary" onclick="copyText()">COPIAR</button>
+</div>
+</div>
+<script>
+async function analyze(){
+ const f=document.getElementById('zip').files[0];
+ const out=document.getElementById('result');
+ if(!f){out.textContent='Please select a ZIP file.';return}
+ if(!f.name.toLowerCase().endsWith('.zip')){
+ out.textContent='Only ZIP files are accepted.';return}
+ if(f.size>20*1024*1024){
+ out.textContent='File is too large (20 MB maximum).';return}
+ out.textContent='File: '+f.name+'\nSize: '+f.size+' bytes\nZIP selected successfully.\nThis demo does not modify game files.';
+}
+function copyText(){
+ navigator.clipboard.writeText(document.getElementById('result').textContent)
+ .then(()=>alert('Copied!'))
+ .catch(()=>alert('Copy unavailable'));
+}
+</script>
+</body>
+</html>
